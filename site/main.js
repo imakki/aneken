@@ -72,7 +72,7 @@ import { CLOSET, diverse, draw, looks, PATTERNS, rank, reason } from './closet.j
   function story(el, show) {
     const steps = [...el.querySelectorAll('.step')]; let at = -1, on = false, wait = false;
     const update = () => {
-      wait = false; if (!on) return; const line = innerHeight * (innerWidth > 860 ? .5 : .72), tops = steps.map(s => s.getBoundingClientRect());
+      wait = false; if (!on) return; const line = innerHeight * (innerWidth >= 600 ? .5 : .72), tops = steps.map(s => s.getBoundingClientRect());
       let i = tops.findLastIndex(t => t.top <= line); if (i < 0) i = 0;
       const p = Math.min(1, Math.max(0, (line - tops[i].top) / tops[i].height)); if (i !== at) { at = i; steps.forEach((s, n) => s.classList.toggle('on', n === i)); } show(i, p);
     };
@@ -216,9 +216,10 @@ import { CLOSET, diverse, draw, looks, PATTERNS, rank, reason } from './closet.j
   // ---------- The resume opens over the page. The link still leads to the PDF without this script. ----------
   {
     const sheet = $('resume'), at = '#resume'; let pushed = false;
-    const jobs = [['Diatoz', '2020-12', '2021-12'], ['Triomics', '2021-12', '2024-07'], ['Brand Store', '2024-07', '2026-05'], ['Food', '2026-05', null]];
+    const jobs = [['Diatoz', '2020-12', '2021-12'], ['Triomics', '2021-12', '2024-07'], ['Flipkart', '2024-07', null, [['Brand Store', '2024-07', '2026-05'], ['Food', '2026-05', null]]]];
     const months = (a, b) => { const [y, m] = a.split('-').map(Number), e = b ? b.split('-').map(Number) : [new Date().getFullYear(), new Date().getMonth() + 1]; return Math.max(1, (e[0] - y) * 12 + e[1] - m); };
-    $('years').innerHTML = jobs.map(([name, a, b], i) => { const n = months(a, b); return `<div style="--n:${n};--i:${i}"><b>${name}</b><small>${n < 12 ? `${n} mo` : `${+(n / 12).toFixed(1)} yr`}</small></div>`; }).join('');
+    const block = ([name, a, b, teams], i) => { const n = months(a, b); return `<div style="--n:${n};--i:${i}"><b>${name}</b><small>${n < 12 ? `${n} mo` : `${+(n / 12).toFixed(1)} yr`}</small>${teams ? `<div class="teams">${teams.map(block).join('')}</div>` : ''}</div>`; };
+    $('years').innerHTML = jobs.map(block).join('');
     const show = () => { if (!sheet.open) { sheet.showModal(); sheet.scrollTop = 0; } };
     document.querySelectorAll('[data-resume]').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || !sheet.showModal) return; e.preventDefault(); history.pushState(null, '', at); pushed = true; show(); }));
     $('cv-close').onclick = () => sheet.close(); sheet.onclick = e => { if (e.target === sheet) sheet.close(); };
