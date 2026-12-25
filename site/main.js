@@ -213,6 +213,20 @@ import { CLOSET, diverse, draw, looks, PATTERNS, rank, reason } from './closet.j
     $('loop').onclick = () => { loop = !loop; show(); }; show();
   }
 
+  // ---------- The resume opens over the page. The link still leads to the PDF without this script. ----------
+  {
+    const sheet = $('resume'), at = '#resume'; let pushed = false;
+    const jobs = [['Diatoz', '2020-12', '2021-12'], ['Triomics', '2021-12', '2024-07'], ['Brand Store', '2024-07', '2026-05'], ['Food', '2026-05', null]];
+    const months = (a, b) => { const [y, m] = a.split('-').map(Number), e = b ? b.split('-').map(Number) : [new Date().getFullYear(), new Date().getMonth() + 1]; return Math.max(1, (e[0] - y) * 12 + e[1] - m); };
+    $('years').innerHTML = jobs.map(([name, a, b], i) => { const n = months(a, b); return `<div style="--n:${n};--i:${i}"><b>${name}</b><small>${n < 12 ? `${n} mo` : `${+(n / 12).toFixed(1)} yr`}</small></div>`; }).join('');
+    const show = () => { if (!sheet.open) { sheet.showModal(); sheet.scrollTop = 0; } };
+    document.querySelectorAll('[data-resume]').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || !sheet.showModal) return; e.preventDefault(); history.pushState(null, '', at); pushed = true; show(); }));
+    $('cv-close').onclick = () => sheet.close(); sheet.onclick = e => { if (e.target === sheet) sheet.close(); };
+    sheet.onclose = () => { if (location.hash !== at) return; if (pushed) history.back(); else history.replaceState(null, '', location.pathname); pushed = false; };
+    addEventListener('popstate', () => { if (location.hash === at) show(); else if (sheet.open) { pushed = false; sheet.close(); } });
+    if (location.hash === at) show();
+  }
+
   // ---------- Job tabs ----------
   { const jobs = $('jobs'), tabs = [...jobs.querySelectorAll('[role=tab]')], panels = [...jobs.querySelectorAll('[role=tabpanel]')];
     const pick = (i, focus) => { tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; panels[n].classList.toggle('off', n !== i); }); jobs.style.setProperty('--t', i); if (focus) tabs[i].focus(); };

@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://aneken.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ankit Yadav","url":"https://aneken.vercel.app/","image":"https://aneken.vercel.app/ankit.jpg","jobTitle":"UI Engineer 2","worksFor":{"@type":"Organization","name":"Flipkart"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["React","React Native","TypeScript","Performance","Server-driven UI","LLM applications"],"sameAs":["https://github.com/imakki","https://www.linkedin.com/in/ankityadav0105"]}</script>
 </head>
@@ -22,7 +22,7 @@
 <header id="top">
   <a class="logo" href="/" aria-label="Ankit Yadav, home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 28V20M10 28V20M16 28V20M28 28V20"/><path class="tall" d="M22 28V5"/></svg></a>
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="#closet">Closet</a><a href="#rolepilot">RolePilot</a><a href="#flipkart">Flipkart</a><a href="#about">About</a><a class="btn" href="/resume.pdf">Resume</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#closet">Closet</a><a href="#rolepilot">RolePilot</a><a href="#flipkart">Flipkart</a><a href="#about">About</a><a class="btn" href="/resume.pdf" data-resume>Resume</a></nav>
 </header>
 
 <aside class="rail left" aria-label="Profiles"><a href="https://github.com/imakki">GitHub</a><a href="https://www.linkedin.com/in/ankityadav0105">LinkedIn</a></aside>
@@ -122,6 +122,7 @@
     <div class="photo rv" id="photo" tabindex="0" role="img" aria-label="Portrait of Ankit Yadav"><div><img src="/ankit.jpg" width="598" height="718" alt=""></div></div>
   </div>
   <h3 class="more" id="experience">Where I've worked</h3>
+  <p class="cv-link"><a href="/resume.pdf" data-resume>Open my resume</a></p>
   <div class="jobs rv" id="jobs">
     <div class="tabs" role="tablist" aria-label="Jobs"><button role="tab" id="t0" aria-controls="p0">Flipkart</button><button role="tab" id="t1" aria-controls="p1">Triomics</button><button role="tab" id="t2" aria-controls="p2">Diatoz</button><i></i></div>
     <div class="panels">
@@ -140,6 +141,23 @@
 </section>
 </main>
 <footer><p id="ride">You've reached the end.</p><p>Built by Ankit Yadav in plain HTML, CSS and JavaScript. Layout inspired by <a href="https://v4.brittanychiang.com">Brittany Chiang</a>.</p><p class="only-small"><a href="https://github.com/imakki">GitHub</a> <a href="https://www.linkedin.com/in/ankityadav0105">LinkedIn</a></p></footer>
+<dialog id="resume" aria-labelledby="cv-name">
+  <div class="cv-bar"><a class="btn" href="/resume.pdf" download="Ankit-Yadav-Resume.pdf">Download PDF</a><button class="btn" id="cv-close">Close</button></div>
+  <article class="paper">
+    <figure><figcaption>Fig. 1</figcaption><p>Where the years went</p><div class="years" id="years"></div><p class="axis"><span>December 2020</span><span>today</span></p></figure>
+    <p class="over"><span>Resume</span><span>Bengaluru, India</span></p>
+    <h2 id="cv-name">Ankit Yadav</h2>
+    <h3>In short</h3>
+    <p class="idea">Frontend and mobile engineer with five years in React, React Native and TypeScript. I make interfaces fast, and I put AI into products in ways people can check.</p>
+    <h3>Work</h3>
+    <h4>Flipkart Minutes, UI engineer 2 <span>May 2026 to now</span></h4><ol class="points"><li><b>1</b><div><h5>Built Food Search, from first screen to production.</h5><p>Search, live suggestions, recent searches and one search overlay on the home screen, in React Native.</p></div></li><li><b>2</b><div><h5>Cut janky frames by 75%.</h5><p>From 21.9% to 5.5% on search results, through rendering and scroll work.</p></div></li><li><b>3</b><div><h5>Made the cart survive a restart.</h5><p>Native iOS storage, a bridge to React Native, a safe data migration and server sync.</p></div></li><li><b>4</b><div><h5>Shipped features meant to raise order value.</h5><p>Recommendations in the cart and after add-to-cart, and a feed that plays one video at a time.</p></div></li><li><b>5</b><div><h5>Owned the analytics people decide with.</h5><p>Reliable events across Home, Search, Restaurant and Checkout, for dashboards and A/B tests.</p></div></li></ol><h4>Flipkart Brand Store, UI engineer 2 <span>July 2024 to April 2026</span></h4><ol class="points"><li><b>6</b><div><h5>Put generative AI into campaign tools.</h5><p>Screens where marketing teams create banners, copy and layouts.</p></div></li><li><b>7</b><div><h5>Led the move from fixed files to dynamic pages.</h5><p>Parts depend on each other through a graph that is checked for loops.</p></div></li><li><b>8</b><div><h5>Designed a code editor for server-driven UI.</h5><p>Display logic can be written, validated and run while the page is live.</p></div></li><li><b>9</b><div><h5>Moved frontend tests to Playwright.</h5><p>Including the AI-generated content flows, running in CI.</p></div></li></ol><h4>Triomics, software engineer <span>December 2021 to July 2024</span></h4><ol class="points"><li><b>10</b><div><h5>Helped bring OncoLLM into clinical software.</h5><p>The company's own AI model, used for work like matching patients to trials.</p></div></li><li><b>11</b><div><h5>Built apps for clinicians.</h5><p>React Native and Flutter, with React Query for live data.</p></div></li></ol><h4>Diatoz, full stack engineer <span>December 2020 to December 2021</span></h4><ol class="points"><li><b>12</b><div><h5>Built a hiring platform.</h5><p>React, Redux, Node.js and Tailwind CSS, plus a central error-logging service.</p></div></li></ol>
+    <h3>Projects</h3>
+    <ul class="list"><li><b>RolePilot</b> <i>an agent that finds jobs, writes applications, checks its claims and waits for approval</i></li><li><b>Closet</b> <i>outfits from the clothes you already own, in development</i></li></ul>
+    <h3>Tools</h3>
+    <dl><dt>Interfaces</dt><dd>React, React Native, TypeScript, Next.js, server-driven UI, design systems, XState, Redux, React Query, Realm, iOS bridges</dd><dt>AI</dt><dd>LLM features, prompting, agents, output checks, human approval, Claude, OpenAI, Cursor, Claude Code</dd><dt>Quality</dt><dd>Performance profiling, analytics, A/B testing, Playwright, Jest, CI</dd><dt>Backend</dt><dd>Node.js, Express, REST, GraphQL</dd></dl>
+    <footer class="cv-foot"><p><b>Degree</b> Computer Science, Visvesvaraya Technological University, 2016 to 2020</p><a href="https://github.com/imakki">github.com/imakki</a></footer>
+  </article>
+</dialog>
 <script type="module" src="/main.js"></script>
 </body>
 </html>
