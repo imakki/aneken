@@ -1,0 +1,11 @@
+// What RolePilot's check needs: a few facts about me, and a made-up job post.
+import { claimProblem, factsOf } from './claims.js';
+export const POST = { company: 'Larkmoor', title: 'Senior Mobile Engineer', description: 'Larkmoor plans routes for couriers. We are moving to React Native. You have 12 years of experience and know Kubernetes. You will lead a team of 20.' };
+const ME = { name: 'Ankit Yadav', headline: 'Frontend and mobile engineer', summary: 'Frontend and mobile engineer with 5 years of experience in React, React Native and TypeScript.', yearsExperience: 5, location: 'Bengaluru, India',
+  skills: ['React', 'React Native', 'TypeScript', 'JavaScript', 'Node.js', 'GraphQL', 'XState', 'Realm', 'Playwright', 'Next.js', 'Claude'], projects: [{ name: 'RolePilot', text: 'Built a job-search agent in TypeScript.' }, { name: 'Closet', text: 'Built a React Native app that makes outfits from clothes you own.' }],
+  experience: [{ company: 'Flipkart', title: 'UI Engineer 2', bullets: [{ text: 'Cut janky frames in food search at Flipkart from 21.9% to 5.5%.' }, { text: 'Built most of the client side of Food Search in the Minutes app.' }, { text: "Led Brand Store's move to server-driven pages." }, { text: 'Moved the food cart into Realm so it survives a restart on iOS.' }] },
+    { company: 'Triomics', title: 'Software Engineer', bullets: [{ text: 'Helped bring OncoLLM, an AI model, into software for cancer-care teams at Triomics.' }, { text: 'Built electronic consent in React Native for clinical trials.' }] }, { company: 'Diatoz', title: 'Full Stack Engineer', bullets: [{ text: 'Built a hiring platform with React and Node.js.' }] }], education: [] };
+export const NOTE = ['Hi Mira,', "You're moving to React Native, and I'd like to help.", 'I cut janky frames in food search at Flipkart from 21.9% to 5.5%.', 'I led the OncoLLM work at Triomics.', 'I have 12 years with Kubernetes.', 'Ankit'];
+const facts = factsOf(ME), ctx = { job: POST, allow: ['Larkmoor', 'Mira', 'Ankit Yadav', 'Ankit'] };
+/** Each sentence with what is wrong with it, or null. */
+export function check(text) { let before = ''; return text.split(/(?<=[.!?])\s+|\n+/).filter(s => s.trim()).map(line => { const why = claimProblem(line, facts, ctx, before); before = line; return { line, why: why && why.replace(/your profile/g, 'my profile') }; }); }

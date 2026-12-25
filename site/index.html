@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ankit Yadav, frontend and mobile engineer</title>
-<meta name="description" content="Frontend and mobile engineer at Flipkart. React, React Native and TypeScript, with a focus on performance and AI features people can trust.">
-<meta name="theme-color" content="#0b1a1f">
+<meta name="description" content="Ankit Yadav builds AI products and fast mobile apps. Play with working demos of Closet, RolePilot and the performance work behind Food Search at Flipkart.">
+<meta name="theme-color" content="#10332a">
 <link rel="canonical" href="https://aneken.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://aneken.vercel.app/">
 <meta property="og:title" content="Ankit Yadav, frontend and mobile engineer">
-<meta property="og:description" content="Fast React and React Native interfaces, and AI features people can trust. Try the live demos.">
+<meta property="og:description" content="AI products and fast mobile apps, with demos you can play with.">
 <meta property="og:image" content="https://aneken.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,24 +22,94 @@
 <header id="top">
   <a class="logo" href="/" aria-label="Ankit Yadav, home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 28V20M10 28V20M16 28V20M28 28V20"/><path class="tall" d="M22 28V5"/></svg></a>
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="btn" href="/resume.pdf">Resume</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#closet">Closet</a><a href="#rolepilot">RolePilot</a><a href="#flipkart">Flipkart</a><a href="#about">About</a><a class="btn" href="/resume.pdf">Resume</a></nav>
 </header>
 
 <aside class="rail left" aria-label="Profiles"><a href="https://github.com/imakki">GitHub</a><a href="https://www.linkedin.com/in/ankityadav0105">LinkedIn</a></aside>
 <aside class="rail right" aria-hidden="true"><span id="fps">scroll to measure</span><canvas id="meter"></canvas></aside>
 
 <main id="main">
-<section class="hero">
+<section class="hero" data-room="forest">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="mono">Hi, my name is</p>
-    <h1>Ankit Yadav. <span>I make apps feel fast.</span></h1>
-    <p class="lead">I'm a frontend and mobile engineer at <a href="https://www.flipkart.com/">Flipkart</a>. I built most of the client side of Food Search in the Minutes app. Outside work I build AI tools that have to show their evidence.</p>
-    <a class="btn big" href="#work">See the work</a>
+    <h1>Ankit Yadav. <span>I build AI products that feel fast.</span></h1>
+    <p class="lead">By day I'm a frontend and mobile engineer at <a href="https://www.flipkart.com/">Flipkart</a>. The rest of the time I build AI apps, and rules that stop the AI from making things up. Everything below is a demo you can play with.</p>
+    <a class="btn big" href="#closet">Start with a closet</a>
   </div>
 </section>
 
-<section id="about" class="wrap narrow">
+<section id="closet" class="wrap" data-room="pink">
+  <div class="intro rv"><h2 class="num">Closet</h2><p class="pitch">"I have nothing to wear" is usually false. Closet is an app that makes outfits from the clothes you already own.</p><p class="tags">In development. React Native, FastAPI, Supabase, Gemini</p></div>
+  <div class="story" id="s-closet">
+    <div class="stage"><div class="phone app" aria-hidden="true"><div class="screen" id="closet-screen"></div></div><p class="mono count" id="closet-count"></p></div>
+    <div class="steps">
+      <div class="step"><div><h3>Fifteen pieces, one tired morning</h3><p>A small closet: five tops, five bottoms, two dresses, three pairs of shoes. In the app, you photograph each piece and it sorts itself.</p></div></div>
+      <div class="step scrub"><div><h3>Rules try everything on</h3><p>Keep scrolling. Every pair gets a score for colour, dressiness, pattern and how well the styles mix. It takes milliseconds and no AI.</p><p class="note">These are the app's own scoring rules, running in your browser.</p></div></div>
+      <div class="step scrub"><div><h3>The AI only gets a vote</h3><p>The model sees the best looks as a numbered list and picks three. If it names something that isn't on the list, the app throws that pick away. It can't dress you in clothes you don't have.</p><p class="note">The model's answer in this step is scripted.</p></div></div>
+      <div class="step play"><div><h3>Your turn. Where are you going?</h3>
+        <div class="chips" id="occasions" role="group" aria-label="Occasion"><button aria-pressed="true" data-o="college">College</button><button aria-pressed="false" data-o="dates">A date</button><button aria-pressed="false" data-o="festive">A festival</button></div>
+        <p id="look" role="status"></p>
+        <div class="row"><button class="btn" id="another">Show another</button><button class="btn" id="clash">These don't go together</button></div>
+        <p class="note" id="learned">Tell it a pair doesn't work and it never suggests that pair again.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="rolepilot" class="wrap" data-room="sky">
+  <div class="intro rv"><h2 class="num">RolePilot</h2><p class="pitch">Ask an AI to write your job application and it will happily lie for you. RolePilot is an agent that finds jobs and writes to people, but has to prove what it says.</p><p class="tags"><a href="https://github.com/imakki/rolepilot">Open source on GitHub</a>. TypeScript, Node.js, SQLite, Playwright, Claude</p></div>
+  <div class="story" id="s-pilot">
+    <div class="stage"><div class="phone sheet" aria-hidden="true"><div class="screen" id="pilot-screen"></div></div><p class="mono count" id="pilot-count"></p></div>
+    <div class="steps">
+      <div class="step"><div><h3>A job turns up</h3><p>The agent reads job boards, drops the ones I can't take, and keeps the ones that fit. This company is made up.</p></div></div>
+      <div class="step scrub"><div><h3>An AI writes the note</h3><p>It reads well. Two of these lines also aren't true: one is bigger than what I did, and one is lifted from the job post.</p></div></div>
+      <div class="step scrub"><div><h3>Then the rules read it back</h3><p>For each line they ask who it's about. What it says about the company can come from the post. What it says about me has to be in my profile.</p></div></div>
+      <div class="step"><div><h3>My first version was bad at this</h3><p>It let the AI claim anything the job post mentioned. So it got an exam: 50 sentences, some true, some not. It caught 1 of the 27 bad ones. The rewrite catches 26.</p><p class="note">It also wrongly flags 1 of the 23 true ones. It's rules, not understanding, so a person still reads every note.</p></div></div>
+      <div class="step play"><div><h3><label for="claim">Your turn. Make me sound better</label></h3><p>This is the real check, running in your browser. Try "I led a team of 40", then approve the note and change a word.</p>
+        <textarea id="claim" rows="5" spellcheck="false"></textarea>
+        <div class="row"><button class="btn" id="approve">Approve this version</button></div><p class="note" id="verdict" role="status"></p></div></div>
+    </div>
+  </div>
+
+  <div class="ledger">
+    <h3 class="more rv">More AI work</h3>
+    <article class="rv"><h4>Campaigns that draft themselves</h4><p>Screens where Flipkart's marketing teams generate banners, copy and layouts with AI, then edit the result.</p><p class="mono">Flipkart</p></article>
+    <article class="rv"><h4>An AI model for cancer care</h4><p>I helped bring OncoLLM, Triomics' own model, into the software care teams use for work like matching patients to trials.</p><p class="mono">Triomics</p></article>
+    <article class="rv"><h4>Dinner, counted</h4><p>Photograph a meal or a menu and get its macros, plus ideas for what to eat next. Built with Next.js, Supabase and GPT-4o.</p><p class="mono">Personal project</p></article>
+  </div>
+</section>
+
+<section id="flipkart" class="wrap" data-room="forest">
+  <div class="intro rv"><h2 class="num">Lessons from Flipkart</h2><p class="pitch">I built most of the client side of Food Search in the Minutes app. These are the bugs that taught me the most, acted out.</p><p class="tags">React Native, TypeScript, Realm, native iOS</p></div>
+  <div class="story" id="s-flip">
+    <div class="stage"><div class="phone" id="phone" aria-hidden="true"><div id="list"></div><div class="screen" id="flip-screen"></div></div><p class="mono count" id="flip-count"><b id="drawn">0</b> cards drawn</p></div>
+    <div class="steps">
+      <div class="step"><div><p class="mono">Lesson one</p><h3>The list that stuttered</h3><p>Food search results stuttered when you scrolled quickly. The longer you scrolled, the worse it got.</p></div></div>
+      <div class="step"><div><h3>Every new page re-drew the old ones</h3><p>When two more dishes load, every card lights up, because every card is being drawn again. The work grows with the list.</p></div></div>
+      <div class="step"><div><h3>So only the new cards get drawn</h3><p>I stopped the unnecessary re-draws, made each card cheaper to render, and tuned the scroll momentum on Android.</p>
+        <div class="bar"><span>Before</span><i class="late" style="--w:100%"></i><b>21.9%</b></div><div class="bar"><span>After</span><i style="--w:25.1%"></i><b>5.5%</b></div>
+        <p class="note">Janky frames on a Samsung S24 at 120Hz.</p></div></div>
+      <div class="step play" id="lab"><div><h3>Now try it on your device</h3><p>This scrolls a 1,500-card list twice, first re-drawing everything, then only what's new. It takes about ten seconds.</p>
+        <button id="run" class="btn">Run the test</button>
+        <canvas id="frames" role="img" aria-label="Time taken by each frame. Tall bars are dropped frames."></canvas>
+        <p class="note" id="status" role="status">Each bar will be one frame. Tall bars are freezes.</p>
+        <div class="bar"><span>Everything</span><i id="b0" class="late"></i><b id="r0">not run</b></div><div class="bar"><span>Only new</span><i id="b1"></i><b id="r1">not run</b></div>
+        <p class="note">A re-creation I wrote for this page, not Flipkart's code.</p></div></div>
+      <div class="step scrub"><div><p class="mono">Lesson two</p><h3>The cart that vanished</h3><p>Fill a cart, close the iOS app, come back. Dinner is gone, and you get to do it all again.</p></div></div>
+      <div class="step scrub"><div><h3>So the phone remembers it</h3><p>I moved the cart into Realm, a database on the phone, with a bridge from native iOS to React Native. If a slow, older reply from the server turns up later, it can't overwrite a newer cart.</p></div></div>
+      <div class="step scrub"><div><p class="mono">Lesson three</p><h3>The blank third letter</h3><p>In production, typing a third letter blanked the screen. No error, no log. The loading placeholder was there the whole time, inside a box with no height.</p></div></div>
+      <div class="step scrub"><div><h3>So the box got a height</h3><p>Now the placeholder shows while results load. The lesson was where to look: the code was right about rendering it, and nothing told us that nobody could see it.</p></div></div>
+    </div>
+  </div>
+  <article class="feature rv">
+    <div class="shot graph"><svg id="graph" viewBox="0 0 520 330" role="img" aria-label="Page parts linked by what they depend on"></svg><button id="loop" class="btn">Add a circular link</button><p class="mono" id="order" role="status"></p></div>
+    <div class="text"><p class="mono">On the web</p><h3>The page that waited for itself</h3>
+      <div class="card-text"><p>I led Brand Store's move from fixed files to pages built from parts that depend on each other. If two parts wait on each other, nothing ever loads. So every page is searched for loops first. Add one here and watch the search name it.</p></div>
+      <p class="tags">React, TypeScript, GraphQL, XState</p></div>
+  </article>
+</section>
+
+<section id="about" class="wrap narrow" data-room="forest">
   <h2 class="num">About me</h2>
   <div class="about">
     <div class="rv">
@@ -51,70 +121,7 @@
     </div>
     <div class="photo rv" id="photo" tabindex="0" role="img" aria-label="Portrait of Ankit Yadav"><div><img src="/ankit.jpg" width="598" height="718" alt=""></div></div>
   </div>
-</section>
-
-<section id="work" class="wrap">
-  <h2 class="num">The list that stuttered</h2>
-  <div class="story" id="story" data-step="0">
-    <div class="stage">
-      <div class="phone" id="phone" aria-hidden="true"><div id="list"></div></div>
-      <p class="mono count" aria-hidden="true"><b id="drawn">0</b> cards drawn</p>
-    </div>
-    <div class="steps">
-      <div class="step"><h3>Fast scrolling fell behind</h3><p>In Flipkart Minutes, food search results stuttered when you scrolled quickly. The longer you scrolled, the worse it got.</p></div>
-      <div class="step"><h3>Every new page re-drew the old ones</h3><p>Watch the phone. When two more dishes load, every card lights up, because every card is being drawn again. The work grows with the list.</p></div>
-      <div class="step"><h3>So only the new cards get drawn</h3><p>I stopped the unnecessary re-draws, made each card cheaper to render, and tuned the scroll momentum on Android.</p>
-        <div class="bar"><span>Before</span><i class="late" style="--w:100%"></i><b>21.9%</b></div><div class="bar"><span>After</span><i style="--w:25.1%"></i><b>5.5%</b></div>
-        <p class="note">Janky frames on a Samsung S24 at 120Hz.</p></div>
-      <div class="step" id="lab"><h3>Now try it on your device</h3><p>This scrolls a 1,500-card list twice, first re-drawing everything, then only what's new. It takes about ten seconds.</p>
-        <button id="run" class="btn">Run the test</button>
-        <canvas id="frames" role="img" aria-label="Time taken by each frame. Tall bars are dropped frames."></canvas>
-        <p class="note" id="status" role="status">Each bar will be one frame. Tall bars are freezes.</p>
-        <div class="bar"><span>Everything</span><i id="b0" class="late"></i><b id="r0">not run</b></div><div class="bar"><span>Only new</span><i id="b1"></i><b id="r1">not run</b></div>
-        <p class="note">A re-creation I wrote for this page, not Flipkart's code.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="projects">
-  <h2 class="num plain">Some things I've built</h2>
-
-  <article class="feature rv">
-    <a class="shot" href="https://github.com/imakki/rolepilot" tabindex="-1" aria-hidden="true"><img src="/rolepilot.png" width="1280" height="800" loading="lazy" alt=""></a>
-    <div class="text"><p class="mono">Open source</p><h3><a href="https://github.com/imakki/rolepilot">RolePilot</a></h3>
-      <div class="card-text"><p>A job-search agent. It finds roles, tailors a resume and drafts the application, then waits for a person to approve the exact version. Rewritten resumes are compared with a file of facts, and wording that isn't backed up is rejected.</p></div>
-      <p class="tags">TypeScript, Node.js, SQLite, Playwright, Claude</p></div>
-  </article>
-
-  <div class="check rv">
-    <div><h3><label for="claim">Try to exaggerate for me</label></h3><p>This is a small version of RolePilot's check. Edit the sentence, and numbers or names that aren't on this page get struck out. It doesn't understand meaning, which is why a person still has the last word.</p></div>
-    <div><textarea id="claim" rows="3" spellcheck="false">I cut janky frames from 21.9% to 5.5% at Flipkart, then led a team of 40 and moved search to Kubernetes.</textarea><p id="verdict" aria-live="polite"></p></div>
-  </div>
-
-  <article class="feature flip rv">
-    <div class="shot funnel" id="funnel" role="img" aria-label="85 possible outfits narrow to the 15 best by rules, and the model picks 3"><div id="dots"></div><p class="mono"><span>85 possible outfits</span><span class="k15">15 best by the rules</span><span class="k3">3 picked by the model</span></p></div>
-    <div class="text"><p class="mono">In development</p><h3>Closet</h3>
-      <div class="card-text"><p>An AI stylist that only suggests clothes you already own. Ordinary rules build and score every outfit. The model just picks from the best ones and explains why, so the app still works when the model is down.</p></div>
-      <p class="tags">React Native, FastAPI, Supabase</p></div>
-  </article>
-
-  <article class="feature rv">
-    <div class="shot graph"><svg id="graph" viewBox="0 0 520 330" role="img" aria-label="Page parts linked by what they depend on"></svg><button id="loop" class="btn">Add a circular link</button><p class="mono" id="order" role="status"></p></div>
-    <div class="text"><p class="mono">Flipkart</p><h3>Brand Store</h3>
-      <div class="card-text"><p>I led the move from fixed JSON files to storefronts made of reusable parts, driven by the server. Parts can depend on each other, so a page is checked for loops before it can break. This little graph runs a real check.</p></div>
-      <p class="tags">React, TypeScript, GraphQL, XState</p></div>
-  </article>
-
-  <h3 class="more">Other work</h3>
-  <div class="grid">
-    <article class="rv"><h4>A cart that survives a restart</h4><p>Closing the iOS app emptied the food cart. I moved it into Realm, an on-device database, behind a React Native bridge, and made sure an old server reply can't overwrite a newer cart.</p></article>
-    <article class="rv"><h4>The blank third letter</h4><p>In production, typing a third letter blanked the search screen. The loading placeholder was there, inside a wrapper with no height. No log or type check could show it.</p></article>
-    <article class="rv"><h4>Numbers people can act on</h4><p>Food analytics had missing and duplicate events. I fixed them across home, search, restaurant and checkout, and wrote the developer guide.</p></article>
-  </div>
-</section>
-
-<section id="experience" class="wrap narrow">
-  <h2 class="num">Where I've worked</h2>
+  <h3 class="more" id="experience">Where I've worked</h3>
   <div class="jobs rv" id="jobs">
     <div class="tabs" role="tablist" aria-label="Jobs"><button role="tab" id="t0" aria-controls="p0">Flipkart</button><button role="tab" id="t1" aria-controls="p1">Triomics</button><button role="tab" id="t2" aria-controls="p2">Diatoz</button><i></i></div>
     <div class="panels">
@@ -125,7 +132,7 @@
   </div>
 </section>
 
-<section id="contact" class="wrap contact">
+<section id="contact" class="wrap contact" data-room="pink">
   <h2 class="rv">Let's talk</h2>
   <p class="rv">If you're building something in React Native, a demanding interface, or an AI feature people need to rely on, I'd like to hear about it.</p>
   <!-- Ankit: to use email instead, change this link. -->
@@ -133,6 +140,6 @@
 </section>
 </main>
 <footer><p id="ride">You've reached the end.</p><p>Built by Ankit Yadav in plain HTML, CSS and JavaScript. Layout inspired by <a href="https://v4.brittanychiang.com">Brittany Chiang</a>.</p><p class="only-small"><a href="https://github.com/imakki">GitHub</a> <a href="https://www.linkedin.com/in/ankityadav0105">LinkedIn</a></p></footer>
-<script src="/main.js"></script>
+<script type="module" src="/main.js"></script>
 </body>
 </html>
