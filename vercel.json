@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "redirects": [
+    { "source": "/archive", "destination": "/", "permanent": true },
+    { "source": "/pensieve/:path*", "destination": "/", "permanent": true },
+    { "source": "/projects/:path*", "destination": "/#work", "permanent": true },
+    { "source": "/loan-portfolio-dashboard", "destination": "/", "permanent": true }
+  ]
+}
