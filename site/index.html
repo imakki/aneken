@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ankit Yadav, frontend and mobile engineer</title>
 <meta name="description" content="Frontend and mobile engineer at Flipkart. React, React Native and TypeScript, with a focus on performance and AI features people can trust.">
+<meta name="theme-color" content="#0b1a1f">
 <link rel="canonical" href="https://aneken.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://aneken.vercel.app/">
 <meta property="og:title" content="Ankit Yadav, frontend and mobile engineer">
@@ -12,105 +13,126 @@
 <meta property="og:image" content="https://aneken.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ankit Yadav","url":"https://aneken.vercel.app/","image":"https://aneken.vercel.app/ankit.jpg","jobTitle":"UI Engineer 2","worksFor":{"@type":"Organization","name":"Flipkart"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["React","React Native","TypeScript","Performance","Server-driven UI","LLM applications"],"sameAs":["https://github.com/imakki","https://www.linkedin.com/in/ankityadav0105"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="band">
-  <a class="name" href="/">Ankit Yadav</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="/resume.pdf">Resume</a><a href="#contact">Contact</a></nav>
+<header id="top">
+  <a class="logo" href="/" aria-label="Ankit Yadav, home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 28V20M10 28V20M16 28V20M28 28V20"/><path class="tall" d="M22 28V5"/></svg></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="btn" href="/resume.pdf">Resume</a></nav>
 </header>
 
+<aside class="rail left" aria-label="Profiles"><a href="https://github.com/imakki">GitHub</a><a href="https://www.linkedin.com/in/ankityadav0105">LinkedIn</a></aside>
+<aside class="rail right" aria-hidden="true"><span id="fps">scroll to measure</span><canvas id="meter"></canvas></aside>
+
 <main id="main">
-<section class="hero band">
-  <div>
-    <h1>I make apps feel fast, and AI features people can trust.</h1>
-    <p>I'm a frontend and mobile engineer at Flipkart in Bengaluru, working in React, React Native and TypeScript. I built most of the client side of Food Search in Flipkart Minutes. Outside work I build AI tools.</p>
-    <p class="links"><a class="btn" href="#lab">Try the scroll test</a><a href="/resume.pdf">Resume (PDF)</a></p>
-  </div>
-  <img src="/ankit.jpg" width="598" height="718" alt="Portrait of Ankit Yadav">
-</section>
-
-<section id="work" class="band">
-  <h2>Search results that stopped stuttering</h2>
-  <div class="cols">
-    <div>
-      <p>In Flipkart Minutes, fast scrolling through food search results stuttered, and it got worse the longer you scrolled. Each new page of results was re-drawing every card already on screen.</p>
-      <p>I stopped the unnecessary re-draws, made each card cheaper to render, and tuned the scroll momentum on Android.</p>
-    </div>
-    <figure>
-      <figcaption>Janky frames on a Samsung S24 at 120Hz</figcaption>
-      <div class="bar"><span>Before</span><i style="width:100%" class="late"></i><b>21.9%</b></div>
-      <div class="bar"><span>After</span><i style="width:25.1%"></i><b>5.5%</b></div>
-    </figure>
-  </div>
-
-  <div id="lab" class="lab">
-    <div class="phone" id="phone" aria-hidden="true"><div id="list"></div></div>
-    <div class="panel">
-      <h3>See the same kind of bug on your device</h3>
-      <p>This scrolls one long list twice. The first run re-draws every card whenever a few more load. The second draws only the new ones. The numbers are measured live in your browser.</p>
-      <button id="run" class="btn">Run the test</button>
-      <canvas id="frames" role="img" aria-label="Time taken by each frame. Tall red bars are dropped frames."></canvas>
-      <p class="small" id="status" role="status">Each bar will be one frame. Tall red bars mean the screen froze.</p>
-      <div class="bar"><span>Re-draw all</span><i id="b0" class="late"></i><b id="r0">not run</b></div>
-      <div class="bar"><span>Draw new only</span><i id="b1"></i><b id="r1">not run</b></div>
-      <p class="small">A small re-creation written for this page. It is not Flipkart's code, and your numbers will differ from the ones above.</p>
-    </div>
+<section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="mono">Hi, my name is</p>
+    <h1>Ankit Yadav. <span>I make apps feel fast.</span></h1>
+    <p class="lead">I'm a frontend and mobile engineer at <a href="https://www.flipkart.com/">Flipkart</a>. I built most of the client side of Food Search in the Minutes app. Outside work I build AI tools that have to show their evidence.</p>
+    <a class="btn big" href="#work">See the work</a>
   </div>
 </section>
 
-<section class="band dark">
-  <h2>An AI agent that has to show its evidence</h2>
-  <div class="cols">
-    <div>
-      <p>RolePilot is my open-source job-search agent. It finds roles, tailors a resume to each one and drafts the application. A person approves the exact version before anything is submitted.</p>
-      <p>Language models are happy to improve your career for you. So RolePilot compares the numbers, tools and names in a rewritten resume with a file of facts, and rejects wording that isn't backed up.</p>
-      <p>It's built with TypeScript, Node.js, SQLite and Playwright, and works with Claude or any OpenAI-compatible model.</p>
-      <p><a href="https://github.com/imakki/rolepilot">Read the code on GitHub</a></p>
+<section id="about" class="wrap narrow">
+  <h2 class="num">About me</h2>
+  <div class="about">
+    <div class="rv">
+      <p>I like the part of software people feel without noticing: the list that keeps up with your thumb, the cart that's still there tomorrow, the search that's already right by the third letter.</p>
+      <p>I've done that work on shopping apps at Flipkart, clinical-trial software at Triomics and a hiring platform at Diatoz. It has taken me from React into native iOS, on-device databases and frame-by-frame profiling.</p>
+      <p>Lately I've been working on the same question for AI: how do you make something people can rely on when part of it is guessing?</p>
+      <p class="after">What I work with most:</p>
+      <ul class="skills"><li>React Native</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>GraphQL</li><li>XState</li><li>Realm</li><li>Playwright</li></ul>
     </div>
-    <div class="check">
-      <h3><label for="claim">Try to exaggerate for me</label></h3>
-      <p>Edit this sentence. Numbers and names that aren't on this page get struck out.</p>
-      <textarea id="claim" rows="4">I cut janky frames from 21.9% to 5.5% at Flipkart, then led a team of 40 and moved search to Kubernetes.</textarea>
-      <p id="verdict" class="verdict" aria-live="polite"></p>
-      <p class="small">A simplified version of RolePilot's check. It compares numbers and names. It doesn't understand meaning, which is why a person still approves everything.</p>
+    <div class="photo rv" id="photo" tabindex="0" role="img" aria-label="Portrait of Ankit Yadav"><div><img src="/ankit.jpg" width="598" height="718" alt=""></div></div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <h2 class="num">The list that stuttered</h2>
+  <div class="story" id="story" data-step="0">
+    <div class="stage">
+      <div class="phone" id="phone" aria-hidden="true"><div id="list"></div></div>
+      <p class="mono count" aria-hidden="true"><b id="drawn">0</b> cards drawn</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Fast scrolling fell behind</h3><p>In Flipkart Minutes, food search results stuttered when you scrolled quickly. The longer you scrolled, the worse it got.</p></div>
+      <div class="step"><h3>Every new page re-drew the old ones</h3><p>Watch the phone. When two more dishes load, every card lights up, because every card is being drawn again. The work grows with the list.</p></div>
+      <div class="step"><h3>So only the new cards get drawn</h3><p>I stopped the unnecessary re-draws, made each card cheaper to render, and tuned the scroll momentum on Android.</p>
+        <div class="bar"><span>Before</span><i class="late" style="--w:100%"></i><b>21.9%</b></div><div class="bar"><span>After</span><i style="--w:25.1%"></i><b>5.5%</b></div>
+        <p class="note">Janky frames on a Samsung S24 at 120Hz.</p></div>
+      <div class="step" id="lab"><h3>Now try it on your device</h3><p>This scrolls a 1,500-card list twice, first re-drawing everything, then only what's new. It takes about ten seconds.</p>
+        <button id="run" class="btn">Run the test</button>
+        <canvas id="frames" role="img" aria-label="Time taken by each frame. Tall bars are dropped frames."></canvas>
+        <p class="note" id="status" role="status">Each bar will be one frame. Tall bars are freezes.</p>
+        <div class="bar"><span>Everything</span><i id="b0" class="late"></i><b id="r0">not run</b></div><div class="bar"><span>Only new</span><i id="b1"></i><b id="r1">not run</b></div>
+        <p class="note">A re-creation I wrote for this page, not Flipkart's code.</p></div>
     </div>
   </div>
-  <img class="shot" src="/rolepilot.png" width="1280" height="800" loading="lazy" alt="RolePilot's review screen, showing a drafted note to a made-up hiring manager with buttons to copy, open in Gmail or skip">
-  <p class="small">RolePilot's demo mode, with a made-up person and companies.</p>
 </section>
 
-<section class="band">
-  <h2>More things I've built</h2>
-  <div class="work">
-    <article><h3>Food Search, from the first keystroke</h3><p>I built the search bar, live suggestions, recent searches and results with tabs and filters. Later I brought them together in one overlay on the home screen.</p><p>In production, typing the third letter left the screen blank for a moment. The loading placeholder sat in a wrapper with no height, so it was there but invisible. No log or type check could show that.</p></article>
-    <article><h3>A cart that survives a restart</h3><p>On iOS, closing the app emptied the food cart. I moved it into Realm, an on-device database, behind a React Native bridge.</p><p>The hard parts were moving existing users' carts across once, keeping reads safe across threads, and making sure an old server reply couldn't overwrite a newer cart.</p></article>
-    <article><h3>Storefronts built from a graph</h3><p>For Flipkart's Brand Store I led the move from fixed JSON files to pages made of reusable parts, driven by the server.</p><p>Parts can depend on each other, so pages are checked for circular dependencies. I also built an in-browser editor for writing and testing the functions that shape the data.</p></article>
-    <article><h3>Closet, an AI stylist</h3><p>A personal project in development: an app that suggests outfits only from clothes you own. It uses React Native, FastAPI and Supabase.</p><p>Ordinary rules filter and score the combinations. The model only chooses among the best ones and explains why, so the app still works when the model is down.</p></article>
+<section class="wrap" id="projects">
+  <h2 class="num plain">Some things I've built</h2>
+
+  <article class="feature rv">
+    <a class="shot" href="https://github.com/imakki/rolepilot" tabindex="-1" aria-hidden="true"><img src="/rolepilot.png" width="1280" height="800" loading="lazy" alt=""></a>
+    <div class="text"><p class="mono">Open source</p><h3><a href="https://github.com/imakki/rolepilot">RolePilot</a></h3>
+      <div class="card-text"><p>A job-search agent. It finds roles, tailors a resume and drafts the application, then waits for a person to approve the exact version. Rewritten resumes are compared with a file of facts, and wording that isn't backed up is rejected.</p></div>
+      <p class="tags">TypeScript, Node.js, SQLite, Playwright, Claude</p></div>
+  </article>
+
+  <div class="check rv">
+    <div><h3><label for="claim">Try to exaggerate for me</label></h3><p>This is a small version of RolePilot's check. Edit the sentence, and numbers or names that aren't on this page get struck out. It doesn't understand meaning, which is why a person still has the last word.</p></div>
+    <div><textarea id="claim" rows="3" spellcheck="false">I cut janky frames from 21.9% to 5.5% at Flipkart, then led a team of 40 and moved search to Kubernetes.</textarea><p id="verdict" aria-live="polite"></p></div>
+  </div>
+
+  <article class="feature flip rv">
+    <div class="shot funnel" id="funnel" role="img" aria-label="85 possible outfits narrow to the 15 best by rules, and the model picks 3"><div id="dots"></div><p class="mono"><span>85 possible outfits</span><span class="k15">15 best by the rules</span><span class="k3">3 picked by the model</span></p></div>
+    <div class="text"><p class="mono">In development</p><h3>Closet</h3>
+      <div class="card-text"><p>An AI stylist that only suggests clothes you already own. Ordinary rules build and score every outfit. The model just picks from the best ones and explains why, so the app still works when the model is down.</p></div>
+      <p class="tags">React Native, FastAPI, Supabase</p></div>
+  </article>
+
+  <article class="feature rv">
+    <div class="shot graph"><svg id="graph" viewBox="0 0 520 330" role="img" aria-label="Page parts linked by what they depend on"></svg><button id="loop" class="btn">Add a circular link</button><p class="mono" id="order" role="status"></p></div>
+    <div class="text"><p class="mono">Flipkart</p><h3>Brand Store</h3>
+      <div class="card-text"><p>I led the move from fixed JSON files to storefronts made of reusable parts, driven by the server. Parts can depend on each other, so a page is checked for loops before it can break. This little graph runs a real check.</p></div>
+      <p class="tags">React, TypeScript, GraphQL, XState</p></div>
+  </article>
+
+  <h3 class="more">Other work</h3>
+  <div class="grid">
+    <article class="rv"><h4>A cart that survives a restart</h4><p>Closing the iOS app emptied the food cart. I moved it into Realm, an on-device database, behind a React Native bridge, and made sure an old server reply can't overwrite a newer cart.</p></article>
+    <article class="rv"><h4>The blank third letter</h4><p>In production, typing a third letter blanked the search screen. The loading placeholder was there, inside a wrapper with no height. No log or type check could show it.</p></article>
+    <article class="rv"><h4>Numbers people can act on</h4><p>Food analytics had missing and duplicate events. I fixed them across home, search, restaurant and checkout, and wrote the developer guide.</p></article>
   </div>
 </section>
 
-<section id="experience" class="band grey">
-  <h2>Experience</h2>
-  <dl>
-    <div><dt>Flipkart<span>UI Engineer 2</span></dt><dd class="when">Jul 2024 to now</dd><dd>Food in Flipkart Minutes: search, recommendations, analytics, cart and scroll performance. Before that, the Brand Store platform and AI-generated banners, copy and layouts for campaign tools.</dd></div>
-    <div><dt>Triomics<span>Software Engineer</span></dt><dd class="when">Dec 2021 to Jul 2024</dd><dd>Clinical-trial products in React, React Native and Flutter. Helped bring OncoLLM, the company's own AI model, into software used by cancer-care teams.</dd></div>
-    <div><dt>Diatoz<span>Full Stack Engineer</span></dt><dd class="when">Dec 2020 to Dec 2021</dd><dd>A hiring platform in React, Redux and Node.js, and a central error-logging system.</dd></div>
-    <div><dt>VTU<span>B.E. Computer Science</span></dt><dd class="when">2016 to 2020</dd><dd>Visvesvaraya Technological University, Bengaluru.</dd></div>
-  </dl>
+<section id="experience" class="wrap narrow">
+  <h2 class="num">Where I've worked</h2>
+  <div class="jobs rv" id="jobs">
+    <div class="tabs" role="tablist" aria-label="Jobs"><button role="tab" id="t0" aria-controls="p0">Flipkart</button><button role="tab" id="t1" aria-controls="p1">Triomics</button><button role="tab" id="t2" aria-controls="p2">Diatoz</button><i></i></div>
+    <div class="panels">
+      <div role="tabpanel" id="p0" aria-labelledby="t0"><h3>UI Engineer 2 <span>at Flipkart</span></h3><p class="mono">July 2024 to now</p><ul><li>Built most of the client side of Food Search in Minutes: suggestions, results, filters and a single search overlay on the home screen.</li><li>Added dish recommendations in the cart and after add-to-cart, and a feed that plays only the most visible video.</li><li>Before that, led Brand Store's move to server-driven pages and built screens for AI-generated banners, copy and layouts.</li></ul></div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1"><h3>Software Engineer <span>at Triomics</span></h3><p class="mono">December 2021 to July 2024</p><ul><li>Built clinical-trial products in React, React Native and Flutter, including electronic consent with e-signatures and ID checks.</li><li>Helped bring OncoLLM, the company's own AI model, into software used by cancer-care teams.</li><li>Made the health-records product about 20% faster with code splitting, caching and memoization.</li></ul></div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2"><h3>Full Stack Engineer <span>at Diatoz</span></h3><p class="mono">December 2020 to December 2021</p><ul><li>Built a hiring platform with React, Redux, Node.js and Tailwind CSS.</li><li>Built a central error-logging system in Node.js.</li></ul></div>
+    </div>
+  </div>
 </section>
 
-<section id="contact" class="band yellow">
-  <h2>Building something where speed or trust matters?</h2>
-  <p>I'd like to hear about it, especially if it involves React Native, demanding interfaces or AI features.</p>
-  <!-- Ankit: add your email link here, as the first button. -->
-  <p class="links"><a class="btn" href="https://www.linkedin.com/in/ankityadav0105">Message me on LinkedIn</a><a href="https://github.com/imakki">GitHub</a><a href="/resume.pdf">Resume (PDF)</a></p>
+<section id="contact" class="wrap contact">
+  <h2 class="rv">Let's talk</h2>
+  <p class="rv">If you're building something in React Native, a demanding interface, or an AI feature people need to rely on, I'd like to hear about it.</p>
+  <!-- Ankit: to use email instead, change this link. -->
+  <a class="btn big rv" href="https://www.linkedin.com/in/ankityadav0105">Say hello</a>
 </section>
 </main>
-<footer class="band"><p>Designed and built by Ankit Yadav in plain HTML, CSS and JavaScript.</p></footer>
+<footer><p id="ride">You've reached the end.</p><p>Built by Ankit Yadav in plain HTML, CSS and JavaScript. Layout inspired by <a href="https://v4.brittanychiang.com">Brittany Chiang</a>.</p><p class="only-small"><a href="https://github.com/imakki">GitHub</a> <a href="https://www.linkedin.com/in/ankityadav0105">LinkedIn</a></p></footer>
 <script src="/main.js"></script>
 </body>
 </html>
