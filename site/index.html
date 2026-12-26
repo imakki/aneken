@@ -63,14 +63,14 @@
       <div class="step scrub"><div><h3>Every line is checked</h3><p>Claims about me must match my profile. Claims about the company can come from the job post.</p></div></div>
       <div class="step"><div><h3>It catches 26 of 27 false claims</h3><p>The first version caught 1. On the same 50-sentence test, it wrongly flags 1 of the 23 true ones, so a person still approves every note.</p></div></div>
       <div class="step play"><div><h3><label for="claim">Edit the note</label></h3><p>Add a false claim, such as "I led a team of 40", and the check will flag it.</p>
-        <textarea id="claim" rows="5" spellcheck="false"></textarea>
+        <textarea id="claim" rows="6" spellcheck="false"></textarea>
         <div class="row"><button class="btn main" id="approve">Approve note</button></div><p class="note" id="verdict" role="status"></p></div></div>
     </div>
   </div>
 
   <h3 class="sub">More AI work</h3>
   <dl class="rows">
-    <div><dt>Campaign tools, Flipkart</dt><dd>Screens where marketing teams generate banners, copy and layouts.</dd></div>
+    <div><dt>AI banner generation, Flipkart Ads</dt><dd>Marketing teams generate banners, copy and layouts while creating a campaign.</dd></div>
     <div><dt>OncoLLM, Triomics</dt><dd>I helped bring this cancer-care model into software that matches patients to trials.</dd></div>
     <div><dt>Nutrition app</dt><dd>Reads a photo of a meal or menu and estimates its macros.</dd></div>
   </dl>
@@ -98,6 +98,12 @@
     </div>
   </div>
 
+  <h3 class="sub">Flipkart Ads</h3>
+  <p>This was my work before Food, along with the AI banner generation above.</p>
+  <dl class="rows">
+    <div><dt>Incentivised ads</dt><dd>I built features here to grow ad revenue.</dd></div>
+    <div><dt>Automated testing</dt><dd>I moved the tests from Cypress to Playwright and set up end-to-end runs in CI.</dd></div>
+  </dl>
   <div class="loops">
     <div><h3>Brand Store checks pages for loops</h3><p>I led its move to pages built from parts that depend on each other. If two parts wait on each other, the page can't load, so every page is checked first.</p>
       <button id="loop" class="btn main">Add a loop</button><p class="note" id="order" role="status"></p></div>
@@ -108,7 +114,7 @@
 <section id="experience" class="wrap" data-room="forest">
   <h2>Experience</h2>
   <dl class="rows jobs">
-    <div><dt>UI Engineer 2, Flipkart</dt><dd>Food Search in the Minutes app, and before that the Brand Store platform.</dd><dd>July 2024 to now</dd></div>
+    <div><dt>UI Engineer 2, Flipkart</dt><dd>Food Search in the Minutes app. Before that, Flipkart Ads: AI banner generation, incentivised ads and Brand Store.</dd><dd>July 2024 to now</dd></div>
     <div><dt>Software Engineer, Triomics</dt><dd>Clinical-trial and electronic-consent apps in React, React Native and Flutter.</dd><dd>Dec 2021 to July 2024</dd></div>
     <div><dt>Full Stack Engineer, Diatoz</dt><dd>A hiring platform in React and Node.js.</dd><dd>Dec 2020 to Dec 2021</dd></div>
   </dl>
@@ -126,17 +132,18 @@
 <dialog id="resume" aria-labelledby="cv-name">
   <div class="cv-bar"><a class="btn main" href="/resume.pdf" download="Ankit-Yadav-Resume.pdf">Download PDF</a><button class="btn" id="cv-close">Close</button></div>
   <article class="paper">
+    <figure><figcaption>Fig. 1</figcaption><p>Where the years went</p><div class="years" id="years"></div><p class="axis"><span>December 2020</span><span>today</span></p></figure>
+    <p class="over"><span>Resume</span><span>Bengaluru, India</span></p>
     <h2 id="cv-name">Ankit Yadav</h2>
-    <p class="idea">Frontend and mobile engineer in Bengaluru, India, with five years in React, React Native and TypeScript.</p>
-    <div class="years" id="years" role="img" aria-label="Diatoz from December 2020, Triomics from December 2021, Flipkart from July 2024 to now"></div>
+    <h3>In short</h3>
+    <p class="idea">Frontend and mobile engineer with five years in React, React Native and TypeScript. I make interfaces fast, and I put AI into products in ways people can check.</p>
     <h3>Work</h3>
-    <h4>Flipkart, UI engineer 2 <span>July 2024 to now</span></h4><p class="team"><b>Food, in Flipkart Minutes</b> <span>May 2026 to now</span></p><ul class="points"><li><h5>Built Food Search, from first screen to production.</h5><p>Search, live suggestions, recent searches and one search overlay on the home screen, in React Native.</p></li><li><h5>Cut janky frames by 75%.</h5><p>From 21.9% to 5.5% on search results, through rendering and scroll work.</p></li><li><h5>Made the cart survive a restart.</h5><p>Native iOS storage, a bridge to React Native, a safe data migration and server sync.</p></li><li><h5>Shipped features to raise order value.</h5><p>Recommendations in the cart and after add-to-cart, and a feed that plays one video at a time.</p></li><li><h5>Owned client analytics.</h5><p>Reliable events across Home, Search, Restaurant and Checkout, for dashboards and A/B tests.</p></li></ul><p class="team"><b>Brand Store</b> <span>July 2024 to April 2026</span></p><ul class="points"><li><h5>Put generative AI into campaign tools.</h5><p>Screens where marketing teams create banners, copy and layouts.</p></li><li><h5>Led the move from fixed files to dynamic pages.</h5><p>Parts depend on each other through a graph that is checked for loops.</p></li><li><h5>Designed a code editor for server-driven UI.</h5><p>Display logic can be written, validated and run while the page is live.</p></li><li><h5>Moved frontend tests to Playwright.</h5><p>Including the AI-generated content flows, running in CI.</p></li></ul><h4>Triomics, software engineer <span>December 2021 to July 2024</span></h4><ul class="points"><li><h5>Helped bring OncoLLM into clinical software.</h5><p>The company's own AI model, used for work like matching patients to trials.</p></li><li><h5>Built apps for clinicians.</h5><p>React Native and Flutter, with React Query for live data.</p></li><li><h5>Made a trial product about 20% faster.</h5><p>Code splitting, caching and memoization.</p></li><li><h5>Built electronic consent.</h5><p>With e-signatures, identity checks and Apple Health.</p></li></ul><h4>Diatoz, full stack engineer <span>December 2020 to December 2021</span></h4><ul class="points"><li><h5>Built a hiring platform.</h5><p>React, Redux, Node.js and Tailwind CSS, plus a central error-logging service.</p></li></ul>
+    <h4>Flipkart, UI engineer 2 <span>July 2024 to now</span></h4><p class="team"><b>Food, in Flipkart Minutes</b> <span>May 2026 to now</span></p><ol class="points"><li><b>1</b><div><h5>Built Food Search, from first screen to production.</h5><p>Search, live suggestions, recent searches and one search overlay on the home screen, in React Native.</p></div></li><li><b>2</b><div><h5>Cut janky frames by 75%.</h5><p>From 21.9% to 5.5% on search results, through rendering and scroll work.</p></div></li><li><b>3</b><div><h5>Made the cart survive a restart.</h5><p>Native iOS storage, a bridge to React Native, a safe data migration and server sync.</p></div></li><li><b>4</b><div><h5>Shipped features to raise order value.</h5><p>Recommendations in the cart and after add-to-cart, and a feed that plays one video at a time.</p></div></li><li><b>5</b><div><h5>Owned client analytics.</h5><p>Reliable events across Home, Search, Restaurant and Checkout, for dashboards and A/B tests.</p></div></li></ol><p class="team"><b>Flipkart Ads</b> <span>July 2024 to April 2026</span></p><ol class="points"><li><b>6</b><div><h5>Put AI banner generation into campaign creation.</h5><p>Marketing teams create banners, copy and layouts there.</p></div></li><li><b>7</b><div><h5>Built incentivised ads features.</h5><p>Part of the work to grow ad revenue.</p></div></li><li><b>8</b><div><h5>Led Brand Store’s move from fixed files to dynamic pages.</h5><p>Parts depend on each other through a graph that is checked for loops.</p></div></li><li><b>9</b><div><h5>Designed a code editor for server-driven UI.</h5><p>Display logic can be written, validated and run while the page is live.</p></div></li><li><b>10</b><div><h5>Moved frontend tests from Cypress to Playwright.</h5><p>End-to-end tests run automatically in CI, including the AI-generated content flows.</p></div></li></ol><h4>Triomics, software engineer <span>December 2021 to July 2024</span></h4><ol class="points"><li><b>11</b><div><h5>Helped bring OncoLLM into clinical software.</h5><p>The company's own AI model, used for work like matching patients to trials.</p></div></li><li><b>12</b><div><h5>Built apps for clinicians.</h5><p>React Native and Flutter, with React Query for live data.</p></div></li><li><b>13</b><div><h5>Made a trial product about 20% faster.</h5><p>Code splitting, caching and memoization.</p></div></li><li><b>14</b><div><h5>Built electronic consent.</h5><p>With e-signatures, identity checks and Apple Health.</p></div></li></ol><h4>Diatoz, full stack engineer <span>December 2020 to December 2021</span></h4><ol class="points"><li><b>15</b><div><h5>Built a hiring platform.</h5><p>React, Redux, Node.js and Tailwind CSS, plus a central error-logging service.</p></div></li></ol>
     <h3>Projects</h3>
-    <ul class="points"><li><h5>RolePilot</h5><p>An agent that finds jobs, drafts applications, checks its claims and waits for approval.</p></li><li><h5>Closet</h5><p>An app that makes outfits from the clothes you already own. In development.</p></li></ul>
+    <ul class="list"><li><b>RolePilot</b> <i>an agent that finds jobs, writes applications, checks its claims and waits for approval</i></li><li><b>Closet</b> <i>outfits from the clothes you already own, in development</i></li></ul>
     <h3>Tools</h3>
     <dl><dt>Interfaces</dt><dd>React, React Native, TypeScript, Next.js, server-driven UI, design systems, XState, Redux, React Query, Realm, iOS bridges</dd><dt>AI</dt><dd>LLM features, prompting, agents, output checks, human approval, Claude, OpenAI, Cursor, Claude Code</dd><dt>Quality</dt><dd>Performance profiling, analytics, A/B testing, Playwright, Jest, CI</dd><dt>Backend</dt><dd>Node.js, Express, REST, GraphQL</dd></dl>
-    <h3>Education</h3>
-    <p>Bachelor of Engineering in Computer Science, Visvesvaraya Technological University, 2016 to 2020</p>
+    <footer class="cv-foot"><p><b>Degree</b> Computer Science, Visvesvaraya Technological University, 2016 to 2020</p><a href="https://github.com/imakki">github.com/imakki</a></footer>
   </article>
 </dialog>
 <script type="module" src="/main.js"></script>

@@ -180,7 +180,7 @@ import { CLOSET, diverse, draw, looks, PATTERNS, rank, reason } from './closet.j
   // ---------- The resume opens over the page. The link still leads to the PDF without this script. ----------
   {
     const sheet = $('resume'), at = '#resume'; let pushed = false;
-    const jobs = [['Diatoz', '2020-12', '2021-12'], ['Triomics', '2021-12', '2024-07'], ['Flipkart', '2024-07', null, [['Brand Store', '2024-07', '2026-05'], ['Food', '2026-05', null]]]];
+    const jobs = [['Diatoz', '2020-12', '2021-12'], ['Triomics', '2021-12', '2024-07'], ['Flipkart', '2024-07', null, [['Ads', '2024-07', '2026-05'], ['Food', '2026-05', null]]]];
     const months = (a, b) => { const [y, m] = a.split('-').map(Number), e = b ? b.split('-').map(Number) : [new Date().getFullYear(), new Date().getMonth() + 1]; return Math.max(1, (e[0] - y) * 12 + e[1] - m); };
     const block = ([name, a, b, teams], i) => { const n = months(a, b); return `<div style="--n:${n};--i:${i}"><b>${name}</b><small>${n < 12 ? `${n} mo` : `${+(n / 12).toFixed(1)} yr`}</small>${teams ? `<div class="teams">${teams.map(block).join('')}</div>` : ''}</div>`; };
     $('years').innerHTML = jobs.map(block).join('');
