@@ -48,6 +48,20 @@ import { CLOSET, diverse, draw, looks, PATTERNS, rank, reason } from './closet.j
   const painter = el => { let old = ''; return html => { if (html !== old) { old = html; el.innerHTML = html; } }; };
   const span = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
+  // ---------- Closet's screens: swipe, arrow keys or buttons ----------
+  {
+    const strip = $('tour').querySelector('ol'), slides = [...strip.children], back = $('tour-back'), next = $('tour-next'); let at = -1;
+    const mark = () => {
+      const mid = strip.scrollLeft + strip.clientWidth / 2, off = s => Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid), i = slides.reduce((best, s, n) => off(s) < off(slides[best]) ? n : best, 0);
+      if (i === at) return; at = i; slides.forEach((s, n) => s.classList.toggle('on', n === i)); $('tour-at').textContent = `${i + 1} of ${slides.length}`; back.setAttribute('aria-disabled', i === 0); next.setAttribute('aria-disabled', i === slides.length - 1);
+    };
+    const go = n => { const s = slides[Math.max(0, Math.min(slides.length - 1, n))]; strip.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - strip.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' }); };
+    back.onclick = () => go(at - 1); next.onclick = () => go(at + 1);
+    slides.forEach((s, n) => { s.onclick = () => { if (n !== at) go(n); }; });
+    strip.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } };
+    strip.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  }
+
   // ---------- Closet ----------
   {
     document.body.insertAdjacentHTML('afterbegin', PATTERNS);

@@ -38,6 +38,21 @@
 
 <section id="closet" class="wrap" data-room="pink">
   <div class="intro"><h2>Closet</h2><p class="pitch">An app that makes outfits from the clothes you already own.</p><p class="note">In development with React Native, FastAPI, Supabase and Gemini</p></div>
+  <h3 class="sub">A walk through the app</h3>
+  <div class="tour" id="tour">
+    <ol tabindex="0" aria-label="Closet app screens">
+      <li><div class="shot"><img src="/closet/add.webp" width="640" height="1385" loading="lazy" alt="Add clothes screen with camera, gallery, order screenshot and product link options"></div><h4>Add your clothes</h4><p>Take a photo, or use an order screenshot or shop link.</p></li>
+      <li><div class="shot"><img src="/closet/review.webp" width="640" height="1385" loading="lazy" alt="Review screen listing five detected pieces, each ticked, with an Add 5 to closet button"></div><h4>Check what the AI found</h4><p>It names and sorts each piece. Fix or untick anything that’s wrong.</p></li>
+      <li><div class="shot"><img src="/closet/closet.webp" width="640" height="1385" loading="lazy" alt="Closet screen showing a grid of clothes with category tabs and colour filters"></div><h4>See your whole closet</h4><p>Search it, or filter by type and colour.</p></li>
+      <li><div class="shot"><img src="/closet/ask.webp" width="640" height="1385" loading="lazy" alt="Stylist chat answering “What should I wear to college tomorrow?” with an outfit"></div><h4>Ask what to wear</h4><p>Say where you’re going and get outfits from clothes you own.</p></li>
+      <li><div class="shot tint"><img src="/closet/outfit.webp" width="640" height="1385" loading="lazy" alt="Outfit screen with a brown studded top and black jeans, and why they go together"></div><h4>Decide on an outfit</h4><p>See why it works, then wear it, swap a piece or save it.</p></li>
+      <li><div class="shot"><img src="/closet/mix.webp" width="640" height="1385" loading="lazy" alt="Mix screen with a row for tops and a row for bottoms"></div><h4>Or mix your own</h4><p>Swipe each row and lock the pieces you want to keep.</p></li>
+    </ol>
+    <div class="row"><button class="btn" id="tour-back">Back</button><span id="tour-at" role="status">1 of 6</span><button class="btn" id="tour-next">Next</button></div>
+    <p class="note">Screens from the app, with clothes from a real closet. The stylist’s reply is scripted.</p>
+  </div>
+
+  <h3 class="sub">How it picks an outfit</h3>
   <div class="story" id="s-closet">
     <div class="stage"><div class="phone app" aria-hidden="true"><div class="screen" id="closet-screen"></div></div><p class="count" id="closet-count"></p></div>
     <div class="steps">
