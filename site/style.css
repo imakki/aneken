@@ -49,7 +49,7 @@ textarea{width:100%;padding:16px;font:var(--m)/1.5 var(--sans);color:var(--brigh
 
 /* Closet's screens: swipe, or use the buttons. One phone in the middle, its neighbours at the sides. */
 .tour{--w:clamp(170px,min(68vw,(100svh - 330px)*.45),280px)}.tour ol{position:relative;display:flex;gap:clamp(24px,5vw,56px);margin:0;padding:8px calc(50% - var(--w)/2) 16px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}.tour ol::-webkit-scrollbar{display:none}.tour ol:focus-visible{outline-offset:-2px}
-.tour li{flex:0 0 var(--w);scroll-snap-align:center;text-align:center}.shot{border:8px solid #07120f;border-radius:36px;overflow:hidden;background:#f6f5f7;padding-top:18px}.shot.tint{background:#ccc2bc}.shot img{width:100%}.tour h4{margin:20px 0 6px;font-size:var(--l)}.tour li p{font-size:var(--s);line-height:1.5}
+.tour li{flex:0 0 var(--w);scroll-snap-align:center;text-align:center}.shot{border:8px solid #07120f;border-radius:36px;overflow:hidden;background:#d3e3d6;padding-top:18px}.shot.tint{background:#d3c9c2}.shot.lilac{background:#e9e6f5}.shot img{width:100%}.tour h4{margin:20px 0 6px;font-size:var(--l)}.tour li p{font-size:var(--s);line-height:1.5}
 .js .tour li{transition:opacity .3s,transform .3s var(--ease)}.js .tour li:not(.on){opacity:.45;transform:scale(.92)}.tour .row{display:none;justify-content:center;align-items:center;margin-top:8px}.js .tour .row{display:flex}.tour .row span{min-width:4.5em;text-align:center;font-size:var(--s)}.tour .note{text-align:center;margin-top:16px}
 
 /* Closet's phone */
